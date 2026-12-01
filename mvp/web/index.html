@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2d3bff">
+<title>Гарантийный помощник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <div class="top__inner">
+    <svg class="top__logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.6 11.6 11 14 6.4-2.4 11-7 11-14V7L16 3Z"/><path d="m10.5 16.2 4 4 7.5-8"/></svg>
+    <span class="top__name">Гарантийный помощник</span>
+    <span class="sticker sticker--tiny">прототип</span>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>ЧЕК НЕ НУЖЕН ✶ СТАТУС ГАРАНТИИ ЗА МИНУТУ ✶ СРОК НЕ ВЫДУМЫВАЕМ ✶ ЧЕК НЕ НУЖЕН ✶ СТАТУС ГАРАНТИИ ЗА МИНУТУ ✶ СРОК НЕ ВЫДУМЫВАЕМ ✶ </span>
+    <span>ЧЕК НЕ НУЖЕН ✶ СТАТУС ГАРАНТИИ ЗА МИНУТУ ✶ СРОК НЕ ВЫДУМЫВАЕМ ✶ ЧЕК НЕ НУЖЕН ✶ СТАТУС ГАРАНТИИ ЗА МИНУТУ ✶ СРОК НЕ ВЫДУМЫВАЕМ ✶ </span>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <svg class="burst" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="m60 3 10.6 17.2L88 8.6l1.9 20.2 20.2 1.9-11.6 17.4L117 60l-18.5 10.6 11.6 17.4-20.2 1.9L88 111.4 70.6 99.8 60 117l-10.6-17.2L32 111.4l-1.9-20.2-20.2-1.9 11.6-17.4L3 60l18.5-10.6L9.9 32l20.2-1.9L32 8.6l17.4 11.6L60 3Z"/>
+      <text x="60" y="56" text-anchor="middle">БЕЗ</text><text x="60" y="76" text-anchor="middle">ЧЕКА!</text>
+    </svg>
+    <h1>Сломалось?<br>Узнай, есть&nbsp;ли <mark>гарантия</mark></h1>
+    <p class="lead">Напиши своими словами, что случилось. Выдадим чек со статусом и подскажем, что делать дальше.</p>
+  </section>
+
+  <ol class="stepper" id="stepper" aria-label="Шаги">
+    <li data-step="1" class="is-on"><b>1</b> опиши</li>
+    <li data-step="2"><b>2</b> проверь</li>
+    <li data-step="3"><b>3</b> получи чек</li>
+  </ol>
+
+  <section class="sheet" id="step-describe" aria-labelledby="describe-title">
+    <p class="sheet__tag">приёмный талон</p>
+    <h2 id="describe-title">Что случилось?</h2>
+    <form id="describe-form" novalidate>
+      <label for="text">Опиши поломку</label>
+      <textarea id="text" rows="4" maxlength="500" placeholder="Робот-пылесос Альфа перестал заряжаться, купил в феврале" aria-describedby="text-hint text-error"></textarea>
+      <div class="field-foot">
+        <p class="hint" id="text-hint">Что сломалось, бренд и примерно когда купил. Без ФИО, телефона и адреса.</p>
+        <span class="counter" id="counter" aria-hidden="true">0/500</span>
+      </div>
+      <p class="error" id="text-error" role="alert" hidden></p>
+
+      <p class="examples-title" id="examples-title">Не знаешь, что писать? Нажми:</p>
+      <div class="examples" role="group" aria-labelledby="examples-title">
+        <button type="button" class="example example--pink" data-text="Робот-пылесос Альфа перестал заряжаться, купил в феврале">Пылесос Альфа · февраль</button>
+        <button type="button" class="example example--mint" data-text="Ноутбук Бета не включается, брал в сентябре 2025">Ноутбук Бета · сентябрь 2025</button>
+        <button type="button" class="example example--orange" data-text="Холодильник Samsung шумит, купил год назад">Холодильник Samsung</button>
+      </div>
+
+      <label class="check" for="consent">
+        <input id="consent" type="checkbox">
+        <span>Согласен, что описание обработают для ответа. Данные не сохраняются.</span>
+      </label>
+      <p class="error" id="consent-error" role="alert" hidden>Поставь галочку согласия, чтобы продолжить.</p>
+
+      <button class="btn btn--primary" id="describe-submit" type="submit">
+        <span class="btn__label">Узнать статус</span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <p class="status" id="describe-status" role="status" aria-live="polite" hidden></p>
+      <button class="link" id="manual" type="button">Заполню поля сам</button>
+    </form>
+  </section>
+
+  <section class="sheet" id="step-confirm" aria-labelledby="confirm-title" hidden>
+    <p class="sheet__tag">проверка данных</p>
+    <h2 id="confirm-title" tabindex="-1">Так мы тебя поняли</h2>
+    <p class="source"><span class="sticker" id="source-badge"></span><span id="source-text"></span></p>
+    <form id="confirm-form" novalidate>
+      <label for="item">Что сломалось</label>
+      <input id="item" maxlength="60" autocomplete="off">
+
+      <label for="brand">Бренд</label>
+      <select id="brand"></select>
+      <p class="hint" id="brand-hint" hidden></p>
+
+      <label for="month">Когда купил (примерно)</label>
+      <input id="month" type="month">
+      <p class="hint">Не помнишь — оставь пустым.</p>
+      <p class="error" id="confirm-error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button class="btn btn--primary" type="submit"><span class="btn__label">Напечатать чек</span></button>
+        <button class="btn btn--ghost" id="back" type="button">Изменить описание</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="result" id="step-result" aria-labelledby="result-title" data-kind="info" hidden>
+    <div class="printer" aria-hidden="true"><i class="printer__led"></i><span class="printer__slot"></span></div>
+    <div class="receipt-wrap">
+      <article class="receipt" id="receipt">
+        <header class="receipt__head">
+          <p class="receipt__brand">ГАРАНТИЙНЫЙ ПОМОЩНИК</p>
+          <p class="receipt__meta"><span id="rc-no"></span><span id="rc-date"></span></p>
+        </header>
+        <div class="dash"></div>
+        <dl class="rows" id="rc-rows"></dl>
+
+        <div class="months" id="months" hidden>
+          <p class="months__title">ШКАЛА ГАРАНТИИ</p>
+          <div class="months__bar" id="months-bar"></div>
+          <div class="months__ends"><span>покупка</span><span id="months-end"></span></div>
+        </div>
+        <div class="dash"></div>
+
+        <div class="verdict">
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="result-details"></p>
+          <div class="stamp" id="stamp" aria-hidden="true"></div>
+        </div>
+
+        <h3>ЧТО ДЕЛАТЬ</h3>
+        <ol class="steps" id="steps"></ol>
+        <div class="dash"></div>
+        <div class="barcode"><svg id="barcode" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"></svg><span id="barcode-num"></span></div>
+        <p class="receipt__foot">Чек не нужен · статус вероятный · это не юридическая консультация</p>
+      </article>
+    </div>
+
+    <article class="sheet sheet--claim" id="claim-block" hidden>
+      <p class="sheet__tag">заготовка</p>
+      <h3 class="claim__title">Заявление</h3>
+      <p class="note">Не проверено юристом: возьми как заготовку и перечитай перед отправкой.</p>
+      <label class="visually-hidden" for="claim">Текст заявления</label>
+      <textarea id="claim" rows="11"></textarea>
+      <button class="btn btn--ghost" id="copy" type="button">Скопировать текст</button>
+      <p class="status" id="copy-status" role="status" aria-live="polite" hidden>Скопировано</p>
+    </article>
+
+    <div class="actions actions--out">
+      <button class="btn btn--ghost" id="operator" type="button">Передать оператору</button>
+      <button class="btn btn--primary" id="again" type="button">Проверить другую вещь</button>
+    </div>
+    <p class="status status--light" id="operator-status" role="status" aria-live="polite" hidden>Передано оператору. В пилоте ответ вручную в течение 30 минут; в прототипе ничего не отправляется.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Бренды и сроки в прототипе вымышленные. Статус вероятный, это не юридическая консультация.</p>
+  <p>Команда 204 · РЭУ · курс «Управление ИТ-продуктом»</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

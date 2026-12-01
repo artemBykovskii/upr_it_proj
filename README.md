@@ -45,7 +45,7 @@
 
 ## Внешние материалы
 
-Доски в Unidraw не создавались: все материалы приведены в файлах `docs/`. Прототип лежит в репозитории: [mvp/web/index.html](mvp/web/index.html). Внешних аналитических панелей и досок задач нет.
+Доски в Unidraw не создавались: все материалы приведены в файлах `docs/`. Работающий прототип с разбором описания моделью GigaChat: [mvp/README.md](mvp/README.md). Внешних аналитических панелей и досок задач нет.
 
 ## Состав репозитория
 
@@ -55,9 +55,9 @@ data/          Учебные датасеты семинара 7
 notebooks/     Ноутбук с метриками
 src/           Пусто: код прототипа лежит в mvp/
 assets/        Презентация проекта
-assignments/   Работы семинаров 6, 8, 9
+assignments/   Работы семинаров С1–С9
 feedback/      Обратная связь и журнал доработок
-mvp/           Прототип и его тесты
+mvp/           Прототип (страница и сервер) и его тесты
 ```
 
 ## Основные результаты
@@ -77,13 +77,13 @@ mvp/           Прототип и его тесты
 
 | Семинар | Файл |
 |---|---|
-| С1 | [s1_team_hypothesis.md](docs/00_course/s1_team_hypothesis.md) |
-| С2 | [s2_problem_research.md](docs/02_user_research/s2_problem_research.md) |
-| С3 | [s3_alternatives_scale.md](docs/01_product_discovery/s3_alternatives_scale.md) |
-| С4 | [s4_vpc_mvp_check.md](docs/04_mvp_and_backlog/s4_vpc_mvp_check.md) |
-| С5 | [s5_stories_rice_plan.md](docs/04_mvp_and_backlog/s5_stories_rice_plan.md) |
+| С1 | [s1_team_hypothesis.md](assignments/s1_team_hypothesis.md) |
+| С2 | [s2_problem_research.md](assignments/s2_problem_research.md) |
+| С3 | [s3_alternatives_scale.md](assignments/s3_alternatives_scale.md) |
+| С4 | [s4_vpc_mvp_check.md](assignments/s4_vpc_mvp_check.md) |
+| С5 | [s5_stories_rice_plan.md](assignments/s5_stories_rice_plan.md) |
 | С6 | [s6_204.md](assignments/s6_204.md) |
-| С7 | [team_204_metrics.ipynb](notebooks/team_204_metrics.ipynb) |
+| С7 | [s7_team_204_metrics.ipynb](assignments/s7_team_204_metrics.ipynb) |
 | С8 | [s8_204.md](assignments/s8_204.md) |
 | С9 | [s9_204.xlsx](assignments/s9_204.xlsx) |
 
